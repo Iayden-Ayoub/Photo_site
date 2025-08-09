@@ -1,0 +1,346 @@
+
+        .active {
+            border-bottom : 1px solid rgb(55, 12, 76);
+
+        }
+        :root {
+            --behance-blue: #91268E;
+            --behance-dark:rgb(55, 12, 76);
+            --behance-light: #f8f9fa;
+            --behance-gray: #e5e5e5;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--behance-dark);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--behance-blue) !important;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            opacity: 0.2;
+            z-index: 1;
+        }
+        
+        .project-card {
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .project-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        
+        .btn-behance {
+            background-color: var(--behance-blue);
+            color: white;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-behance:hover {
+            background-color:none;
+            color: var(--behance-blue);
+            border: solid  #91268E ;
+        }
+        
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 50px;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--behance-blue);
+        }
+        
+        .about-img {
+            border-radius: 8px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .skill-item {
+            margin-bottom: 15px;
+        }
+        
+        .skill-name {
+            margin-bottom: 5px;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .contact-form .form-control {
+            border-radius: 8px;
+            padding: 12px 15px;
+            border: 1px solid var(--behance-gray);
+        }
+        
+        .contact-form .form-control:focus {
+            border-color: var(--behance-blue);
+            box-shadow: 0 0 0 0.25rem rgba(23, 105, 255, 0.25);
+        }
+        
+        footer {
+            background-color: var(--behance-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--behance-blue);
+            transform: translateY(-3px);
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+font-family: sans-serif;
+}
+
+.carousel-container {
+
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 50px auto;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.carousel-slide {
+  display: flex;
+  width: 300%; /* 3 images */
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: auto;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 2em;
+  background-color: rgba(255, 255, 255, 0) ;
+  border: solid rgb(117, 22, 114) 2px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50px;
+  z-index: 10;
+}
+
+.arrow.left {
+  left: 20px;
+}
+
+.arrow.right {
+  right: 20px;
+}
+
+.arrow:hover {
+  background-color:rgb(117, 22, 114);
+}
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  width: 100%; /* 3 images */
+}
+
+.carousel-slide img {
+  width: 100%;  /* ← On va changer ça ! */
+  flex: 0 0 100%; /* chaque image prend 100% du conteneur */
+}
+.carousel-item-with-content {
+  position: relative;
+  flex: 0 0 100%;
+}
+
+.carousel-item-with-content img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.carousel-overlay-content {
+  position: absolute;
+  top: 40%;
+  left: 15%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 10;
+  color: white;
+}
+
+.carousel-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: white;
+}
+
+.carousel-overlay-content .btn-behance {
+  font-size: 1.1rem;
+  padding: 10px 25px;
+  background-color: var(--behance-blue);
+  border: none;
+  color: white;
+}
+
+.carousel-overlay-content .btn-behance:hover {
+  background-color: white;
+  color: var(--behance-blue);
+  border: 1px solid var(--behance-blue);
+}
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.carousel-overlay-content {
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+}
+
+/* Ajoute un délai différent pour le titre et le bouton */
+.carousel-title {
+  animation-delay: 0.3s;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+.carousel-overlay-content .btn-behance {
+  animation-delay: 0.6s;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+
